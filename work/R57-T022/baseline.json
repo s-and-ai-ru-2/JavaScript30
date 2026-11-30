@@ -1,0 +1,37 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "file": "01 - JavaScript Drum Kit/index-START.html",
+  "inputs": [
+    { "width": 1280, "height": 800 },
+    { "width": 360, "height": 800 }
+  ],
+  "expectedBeforeChange": "The START page has an empty script, no flex wrapping, and fixed width drum pads that overflow 360px viewport.",
+  "actualBeforeChange": {
+    "viewport_1280x800": {
+      "scrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "keysCount": 9,
+      "audioCount": 9,
+      "firstKeyLeft": 10,
+      "lastKeyRight": 1270,
+      "allKeysVisible": true
+    },
+    "viewport_360x800": {
+      "scrollWidth": 517,
+      "hasHorizontalOverflow": true,
+      "keysCount": 9,
+      "audioCount": 9,
+      "firstKeyLeft": -157,
+      "lastKeyRight": 517,
+      "allKeysVisible": false,
+      "clippedKeys": ["A", "S", "D", "J", "K", "L"]
+    },
+    "scriptEmpty": true,
+    "pageErrors": []
+  }
+}

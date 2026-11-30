@@ -1,0 +1,52 @@
+{
+  "task": "R57-T022",
+  "baseline": "At 360x800, keys lacked flex-wrap and horizontal margin constraints, causing scrollWidth=517px, clipping keys A, S, D, J, K, L. The script was empty.",
+  "expected": {
+    "responsiveLayout": "At both 360x800 and 1280x800, scrollWidth <= viewport width (zero horizontal overflow) and all 9 drum pads remain completely visible and unclipped.",
+    "contentOrder": "Keys preserve natural sequence: A, S, D, F, G, H, J, K, L.",
+    "interaction": "Pads activate playing class on keydown, click, and Tab+Enter, and audio play is triggered without unhandled exceptions.",
+    "pageErrors": []
+  },
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": [
+    {
+      "viewport": "1280x800",
+      "scrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "allKeysWithinViewport": true,
+      "contentOrderVerified": true,
+      "keydownPlayingVerified": true,
+      "clickPlayingVerified": true,
+      "keyboardFocusVerified": true,
+      "enterActivationVerified": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": "360x800",
+      "scrollWidth": 360,
+      "hasHorizontalOverflow": false,
+      "allKeysWithinViewport": true,
+      "contentOrderVerified": true,
+      "keydownPlayingVerified": true,
+      "clickPlayingVerified": true,
+      "keyboardFocusVerified": true,
+      "enterActivationVerified": true,
+      "pageErrors": []
+    }
+  ],
+  "outcome": "passed"
+}
