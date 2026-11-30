@@ -1,0 +1,19 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "file": "09 - Dev Tools Domination/index-START.html",
+  "input": "Load page in fresh contexts and inspect DOM state and external dependency handling.",
+  "expectedBeforeChange": "The START page has no local fixtures, unstyled paragraph without keyboard accessibility, and an empty script that does not demonstrate console or fetch tricks.",
+  "actualBeforeChange": {
+    "pText": "×BREAK×DOWN×",
+    "pTabindex": null,
+    "hasFetch": false,
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "pageErrors": []
+  }
+}
