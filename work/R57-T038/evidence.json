@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "behavior": "The starter page displays a static compass and speed value of 0; it has no controls, transitions, or animations.",
+    "source": "21 - Geolocation/index-START.html before this change"
+  },
+  "inputs": {
+    "viewportWidths": [
+      320,
+      1280
+    ],
+    "prefersReducedMotion": "reduce",
+    "geolocationStub": {
+      "latitude": 37.7749,
+      "longitude": -122.4194,
+      "accuracy": 10
+    }
+  },
+  "expected": {
+    "reducedMotion": true,
+    "animationName": "none",
+    "transitionDuration": "0s",
+    "visibleKeyboardFocus": true,
+    "informationAndControlUsable": true
+  },
+  "actual": [
+    {
+      "width": 320,
+      "focusStyle": {
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "rect": {
+          "x": 88.40625,
+          "y": 486.609375,
+          "width": 143.1875,
+          "height": 38.78125
+        }
+      },
+      "staticLayout": {
+        "animationName": "none",
+        "documentWidth": 320,
+        "isReducedMotion": true,
+        "speed": "0",
+        "transitionDuration": "0s",
+        "viewportWidth": 320
+      },
+      "locationStatus": "Location updated.",
+      "speed": "Unavailable",
+      "buttonEnabled": true
+    },
+    {
+      "width": 1280,
+      "focusStyle": {
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "rect": {
+          "x": 568.40625,
+          "y": 495.609375,
+          "width": 143.1875,
+          "height": 38.78125
+        }
+      },
+      "staticLayout": {
+        "animationName": "none",
+        "documentWidth": 1280,
+        "isReducedMotion": true,
+        "speed": "0",
+        "transitionDuration": "0s",
+        "viewportWidth": 1280
+      },
+      "locationStatus": "Location updated.",
+      "speed": "Unavailable",
+      "buttonEnabled": true
+    }
+  ],
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64"
+  }
+}

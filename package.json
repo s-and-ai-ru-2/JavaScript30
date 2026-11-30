@@ -1,0 +1,7 @@
+{
+  "name": "javascript30-course-regressions",
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
