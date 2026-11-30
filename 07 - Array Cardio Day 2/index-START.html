@@ -4,20 +4,90 @@
   <meta charset="UTF-8">
   <title>Array Cardio 💪💪</title>
   <link rel="icon" href="https://fav.farm/🔥" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 2rem;
+      background: #f7f9fa;
+      color: #1a202c;
+    }
+    .cardio-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      background: #edf2f7;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:focus-visible {
+      outline: 3px solid #3182ce;
+      outline-offset: 2px;
+    }
+    .status-box {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+    .empty-state {
+      background: #feebc8;
+      border: 1px solid #fbd38d;
+      color: #744210;
+    }
+    .results {
+      background: #e6fffa;
+      border: 1px solid #b2f5ea;
+      color: #234e52;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
   <p><em>Psst: have a look at the JavaScript Console</em> 💁</p>
+
+  <main id="cardio-app" class="cardio-container" role="main">
+    <h2>Array Cardio Day 2 Dashboard</h2>
+    <div class="controls">
+      <button id="btn-empty-fixture" type="button">Simulate Empty Dataset</button>
+      <button id="btn-restore-fixture" type="button">Restore Default Dataset</button>
+    </div>
+
+    <div id="empty-state" class="status-box empty-state hidden" role="status">
+      <strong>Empty Dataset:</strong> No comments or people available in the dataset.
+    </div>
+
+    <div id="results" class="status-box results" role="region" aria-label="Results">
+      <div id="adult-results"></div>
+      <div id="comment-results"></div>
+      <div id="delete-results"></div>
+    </div>
+  </main>
+
   <script>
     // ## Array Cardio Day 2
 
-    const people = [
+    const defaultPeople = [
       { name: 'Wes', year: 1988 },
       { name: 'Kait', year: 1986 },
       { name: 'Irv', year: 1970 },
       { name: 'Lux', year: 2015 }
     ];
 
-    const comments = [
+    const defaultComments = [
       { text: 'Love this!', id: 523423 },
       { text: 'Super good', id: 823423 },
       { text: 'You are the best', id: 2039842 },
@@ -25,18 +95,94 @@
       { text: 'Nice Nice Nice!', id: 542328 }
     ];
 
-    // Some and Every Checks
-    // Array.prototype.some() // is at least one person 19 or older?
-    // Array.prototype.every() // is everyone 19 or older?
+    let people = [...defaultPeople];
+    let comments = [...defaultComments];
 
-    // Array.prototype.find()
-    // Find is like filter, but instead returns just the one you are looking for
-    // find the comment with the ID of 823423
+    function runCardio(peopleData = people, commentsData = comments, targetId = 823423) {
+      const emptyStateEl = document.getElementById('empty-state');
+      const resultsEl = document.getElementById('results');
+      const adultEl = document.getElementById('adult-results');
+      const commentEl = document.getElementById('comment-results');
+      const deleteEl = document.getElementById('delete-results');
 
-    // Array.prototype.findIndex()
-    // Find the comment with this ID
-    // delete the comment with the ID of 823423
+      // Empty state check
+      if (!peopleData.length && !commentsData.length) {
+        if (emptyStateEl) emptyStateEl.classList.remove('hidden');
+        if (resultsEl) resultsEl.classList.add('hidden');
+        return { isEmpty: true };
+      }
 
+      if (emptyStateEl) emptyStateEl.classList.add('hidden');
+      if (resultsEl) resultsEl.classList.remove('hidden');
+
+      // Some and Every Checks
+      // Array.prototype.some() // is at least one person 19 or older?
+      const isAdult = peopleData.some(person => ((new Date()).getFullYear()) - person.year >= 19);
+      console.log({isAdult});
+
+      // Array.prototype.every() // is everyone 19 or older?
+      const allAdults = peopleData.length > 0 && peopleData.every(person => ((new Date()).getFullYear()) - person.year >= 19);
+      console.log({allAdults});
+
+      // Array.prototype.find()
+      // Find is like filter, but instead returns just the one you are looking for
+      // find the comment with the ID of 823423
+      const foundComment = commentsData.find(c => c.id === targetId);
+      console.log(foundComment);
+
+      // Array.prototype.findIndex()
+      // Find the comment with this ID
+      // delete the comment with the ID of 823423
+      const index = commentsData.findIndex(c => c.id === targetId);
+      console.log(index);
+
+      let newComments = [...commentsData];
+      if (index !== -1) {
+        newComments = [
+          ...commentsData.slice(0, index),
+          ...commentsData.slice(index + 1)
+        ];
+      }
+
+      if (adultEl) {
+        adultEl.innerHTML = `<p><strong>At least one adult (>=19):</strong> ${isAdult} | <strong>All adults:</strong> ${allAdults}</p>`;
+      }
+      if (commentEl) {
+        if (foundComment) {
+          commentEl.innerHTML = `<p><strong>Found Comment (${targetId}):</strong> "${foundComment.text}"</p>`;
+        } else {
+          commentEl.innerHTML = `<p class="search-miss"><strong>Search Fallback:</strong> Comment with ID ${targetId} was not found.</p>`;
+        }
+      }
+      if (deleteEl) {
+        deleteEl.innerHTML = `<p><strong>Remaining comments count:</strong> ${newComments.length}</p>`;
+      }
+
+      return {
+        isEmpty: false,
+        isAdult,
+        allAdults,
+        foundComment,
+        index,
+        remainingCount: newComments.length
+      };
+    }
+
+    // Expose fixture loader for testing
+    window.__loadFixture = function(customPeople, customComments, targetId) {
+      return runCardio(customPeople, customComments, targetId);
+    };
+
+    document.getElementById('btn-empty-fixture')?.addEventListener('click', () => {
+      runCardio([], []);
+    });
+
+    document.getElementById('btn-restore-fixture')?.addEventListener('click', () => {
+      runCardio(defaultPeople, defaultComments);
+    });
+
+    // Run initial execution
+    runCardio();
   </script>
 </body>
 </html>
