@@ -1,0 +1,36 @@
+{
+  "task": "R57-T046",
+  "baseline": "The base START page had an empty script: hovering a link did not create or move the highlight.",
+  "inputs": {
+    "supported": "Hover and focus the first link in the page body.",
+    "unsupported": "Remove Element.prototype.getBoundingClientRect before the page script runs."
+  },
+  "expected": {
+    "supported": "A highlight is positioned to the hovered link using its rendered dimensions.",
+    "unsupported": "A visible fallback explains that highlighting is unavailable while links stay usable.",
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "actualSupported": {
+    "width": 103.391,
+    "height": 23,
+    "transform": "translate(642.328px, 236px)",
+    "display": "block",
+    "focusedSecondLink": {
+      "width": 84.5156,
+      "height": 23,
+      "transform": "translate(424.453px, 276px)"
+    }
+  },
+  "actualUnsupported": {
+    "fallbackText": "Your browser does not support link highlighting. All links remain usable.",
+    "highlightCount": 0,
+    "linkCount": 14,
+    "focusedText": "consectetur"
+  },
+  "outcome": "passed"
+}

@@ -18,6 +18,8 @@
       </ul>
     </nav>
 
+    <p class="feature-status" role="status" aria-live="polite" hidden></p>
+
     <div class="wrapper">
       <p>Lorem ipsum dolor sit amet, <a href="">consectetur</a> adipisicing elit. Est <a href="">explicabo</a> unde natus necessitatibus esse obcaecati distinctio, aut itaque, qui vitae!</p>
       <p>Aspernatur sapiente quae sint <a href="">soluta</a> modi, atque praesentium laborum pariatur earum <a href="">quaerat</a> cupiditate consequuntur facilis ullam dignissimos, aperiam quam veniam.</p>
@@ -27,7 +29,38 @@
     </div>
 
   <script>
-    // 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀
+    const links = Array.from(document.querySelectorAll('a'));
+    const featureStatus = document.querySelector('.feature-status');
+    const supportsLinkGeometry = links.length > 0
+      && links.every(link => typeof link.getBoundingClientRect === 'function')
+      && (typeof window.CSS !== 'object'
+        || typeof CSS.supports !== 'function'
+        || CSS.supports('transform', 'translate(0px, 0px)'));
+
+    if (!supportsLinkGeometry) {
+      featureStatus.hidden = false;
+      featureStatus.textContent = 'Your browser does not support link highlighting. All links remain usable.';
+    } else {
+      const highlight = document.createElement('span');
+      highlight.classList.add('highlight');
+      highlight.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(highlight);
+
+      function highlightLink() {
+        const linkRect = this.getBoundingClientRect();
+        const left = linkRect.left + window.scrollX;
+        const top = linkRect.top + window.scrollY;
+
+        highlight.style.width = linkRect.width + 'px';
+        highlight.style.height = linkRect.height + 'px';
+        highlight.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+      }
+
+      links.forEach(link => {
+        link.addEventListener('mouseenter', highlightLink);
+        link.addEventListener('focus', highlightLink);
+      });
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "input": "Hover the first link inside .wrapper.",
+  "expectedBeforeChange": "The START page has no link-highlighting script.",
+  "actualBeforeChange": {
+    "highlightCountAfterHover": 0,
+    "pageErrors": []
+  }
+}
