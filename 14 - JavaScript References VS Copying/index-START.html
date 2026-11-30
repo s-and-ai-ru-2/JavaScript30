@@ -6,6 +6,12 @@
   <link rel="icon" href="https://fav.farm/🔥" />
 </head>
 <body>
+  <section id="safe-text-companion" aria-label="Safe text rendering companion">
+    <label for="fixture-input">Preview copied label text:</label>
+    <input id="fixture-input" type="text" placeholder="Enter text..." />
+    <button id="render-fixture-btn" type="button">Render as text</button>
+    <p id="fixture-output" role="status"></p>
+  </section>
 
   <script>
     // start with strings, numbers and booleans
@@ -50,6 +56,15 @@
     // We will hopefully soon see the object ...spread
 
     // Things to note - this is only 1 level deep - both for Arrays and Objects. lodash has a cloneDeep method, but you should think twice before using it.
+
+    const fixtureInput = document.querySelector('#fixture-input');
+    const renderFixtureBtn = document.querySelector('#render-fixture-btn');
+    const fixtureOutput = document.querySelector('#fixture-output');
+    if (fixtureInput && renderFixtureBtn && fixtureOutput) {
+      renderFixtureBtn.addEventListener('click', () => {
+        fixtureOutput.textContent = fixtureInput.value;
+      });
+    }
 
   </script>
 
