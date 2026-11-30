@@ -1,0 +1,18 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "file": "07 - Array Cardio Day 2/index-START.html",
+  "input": "Load page and test handling of empty dataset or failed search target.",
+  "expectedBeforeChange": "The START page has no rendered output region or fallback UI; array methods are not evaluated into the DOM; empty data or missing comments have no error/empty state representation.",
+  "actualBeforeChange": {
+    "bodyText": "Psst: have a look at the JavaScript Console 💁",
+    "hasResultContainer": false,
+    "elementCount": 3,
+    "scriptsCount": 1,
+    "pageErrors": []
+  }
+}
