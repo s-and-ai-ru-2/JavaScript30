@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Click and Drag</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="https://fav.farm/🔥" />
 </head>
@@ -35,7 +36,22 @@
     <div class="item item25">25</div>
   </div>
 
+  <form class="text-rendering-demo" aria-label="Text rendering companion">
+    <label for="fixture-text">Try a text value:</label>
+    <input id="fixture-text" name="fixture" type="text" autocomplete="off">
+    <button type="submit">Render as text</button>
+    <output class="text-output" aria-live="polite"></output>
+  </form>
+
 <script>
+  const textDemo = document.querySelector('.text-rendering-demo');
+  const fixtureInput = textDemo.elements.fixture;
+  const textOutput = textDemo.querySelector('.text-output');
+
+  textDemo.addEventListener('submit', (event) => {
+    event.preventDefault();
+    textOutput.textContent = fixtureInput.value;
+  });
 </script>
 
   </body>

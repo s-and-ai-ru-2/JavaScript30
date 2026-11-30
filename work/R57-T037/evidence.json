@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "behavior": "The starter page renders 25 numbered cards in a horizontally scrollable region. It has no text input or text-rendering control.",
+    "source": "27 - Click and Drag/index-START.html before this change"
+  },
+  "inputs": {
+    "text": "<img src=x onerror=\"window.__fixtureExecuted = true\">"
+  },
+  "expected": {
+    "renderedText": "<img src=x onerror=\"window.__fixtureExecuted = true\">",
+    "injectedImageCount": 0,
+    "handlerExecuted": false,
+    "cardCount": 25,
+    "horizontalOverflow": true
+  },
+  "actual": {
+    "cardCount": 25,
+    "handlerExecuted": false,
+    "injectedImageCount": 0,
+    "outputText": "<img src=x onerror=\"window.__fixtureExecuted = true\">",
+    "horizontalOverflow": true
+  },
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64"
+  }
+}
