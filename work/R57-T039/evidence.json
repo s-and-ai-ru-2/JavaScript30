@@ -1,0 +1,39 @@
+{
+  "baseline": {
+    "behavior": "Clicking ×BREAK×DOWN× changes the paragraph color to #BADA55 and font size to 50px.",
+    "source": "09 - Dev Tools Domination/index-START.html before this change",
+    "initialStyle": {
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px"
+    }
+  },
+  "inputs": {
+    "action": "Click the visible paragraph once.",
+    "temporaryMutation": "Remove onClick=\"makeGreen()\" from an in-memory HTML fixture."
+  },
+  "expected": {
+    "correctPage": {
+      "color": "rgb(186, 218, 85)",
+      "fontSize": "50px"
+    },
+    "mutatedFixtureMustNotMatchCorrectStyle": true
+  },
+  "actual": {
+    "correctPageStyle": {
+      "color": "rgb(186, 218, 85)",
+      "fontSize": "50px"
+    },
+    "correctPagePassed": true,
+    "mutatedFixtureStyle": {
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px"
+    },
+    "mutatedFixturePassed": false
+  },
+  "versions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin arm64"
+  }
+}
