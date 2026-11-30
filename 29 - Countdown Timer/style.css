@@ -68,6 +68,12 @@ body {
   outline: 0;
 }
 
+.timer__button:focus-visible,
+#custom input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
 .display {
   flex: 1;
   display: flex;
