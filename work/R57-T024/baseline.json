@@ -1,0 +1,18 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "file": "25 - Event Capture, Propagation, Bubbling and Once/index-START.html",
+  "input": "Initialize script and trigger interactions repeatedly.",
+  "expectedBeforeChange": "The START page has an empty script, no button, and no event handlers attached; repeated script evaluation without guard would duplicate event listeners.",
+  "actualBeforeChange": {
+    "divsCount": 3,
+    "buttonExists": false,
+    "hasScriptContent": false,
+    "initialized": null,
+    "pageErrors": []
+  }
+}
