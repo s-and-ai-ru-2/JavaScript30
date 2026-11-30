@@ -1,0 +1,27 @@
+{
+  "name": "javascript30",
+  "version": "1.0.0",
+  "description": "![](https://javascript30.com/images/JS3-social-share.png)",
+  "main": "index.js",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "scripts": {
+    "test": "node tests/course/r57-t028.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s-and-ai-ru-2/JavaScript30.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/s-and-ai-ru-2/JavaScript30/issues"
+  },
+  "homepage": "https://github.com/s-and-ai-ru-2/JavaScript30#readme"
+}

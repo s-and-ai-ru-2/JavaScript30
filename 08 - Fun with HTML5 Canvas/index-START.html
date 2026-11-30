@@ -6,13 +6,29 @@
   <link rel="icon" href="https://fav.farm/🔥" />
 </head>
 <body>
-<canvas id="draw" width="800" height="800"></canvas>
+<canvas id="draw" width="800" height="800" tabindex="0" aria-label="Drawing canvas"></canvas>
 <script>
 </script>
 
 <style>
   html, body {
     margin: 0;
+  }
+  #draw {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  #draw:focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: -3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 </style>
 
