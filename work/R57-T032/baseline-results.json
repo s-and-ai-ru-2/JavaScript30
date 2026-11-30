@@ -1,0 +1,131 @@
+{
+  "mode": "baseline",
+  "targetUrl": "01 - JavaScript Drum Kit/index-START.html",
+  "inputs": {
+    "normalScenario": "Press KeyA with valid sounds/clap.wav served over local HTTP",
+    "failedAudioScenario": "Intercept **/sounds/clap.wav with HTTP 404 and press KeyA",
+    "recoveryScenario": "Restore **/sounds/clap.wav to HTTP 200 and press KeyA again"
+  },
+  "expectedVsActual": {
+    "normal": {
+      "expected": {
+        "keyCount": 9,
+        "audioCount": 9,
+        "keysDisplay": "flex",
+        "playingClassAddedOnKeyA": true,
+        "noFallbackShown": true,
+        "noPageErrors": true
+      },
+      "actual": {
+        "beforeKey": {
+          "title": "JS Drum Kit",
+          "hasKeysContainer": true,
+          "keyCount": 9,
+          "audioCount": 9,
+          "keysDisplay": "flex",
+          "keyABorderRadius": "5px",
+          "keyAHasPlayingClass": false,
+          "keyAHasErrorClass": false,
+          "keyAAriaInvalid": null,
+          "audioAReadyState": 4,
+          "audioAErrorCode": null,
+          "audioACurrentTime": 0,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "fallbackVisible": false
+        },
+        "rightAfterKey": {
+          "title": "JS Drum Kit",
+          "hasKeysContainer": true,
+          "keyCount": 9,
+          "audioCount": 9,
+          "keysDisplay": "flex",
+          "keyABorderRadius": "5px",
+          "keyAHasPlayingClass": false,
+          "keyAHasErrorClass": false,
+          "keyAAriaInvalid": null,
+          "audioAReadyState": 4,
+          "audioAErrorCode": null,
+          "audioACurrentTime": 0,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "fallbackVisible": false
+        },
+        "afterTransition": {
+          "title": "JS Drum Kit",
+          "hasKeysContainer": true,
+          "keyCount": 9,
+          "audioCount": 9,
+          "keysDisplay": "flex",
+          "keyABorderRadius": "5px",
+          "keyAHasPlayingClass": false,
+          "keyAHasErrorClass": false,
+          "keyAAriaInvalid": null,
+          "audioAReadyState": 4,
+          "audioAErrorCode": null,
+          "audioACurrentTime": 0,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "fallbackVisible": false
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    "failedAudioAndRecovery": {
+      "expected": {
+        "noUncaughtPageErrors": true,
+        "failedStateHasVisibleFallback": true,
+        "failedStateMarksKeyError": true,
+        "recoveredStateClearsFallback": true,
+        "recoveredStateClearsKeyError": true,
+        "recoveredStatePlaysAudio": true
+      },
+      "actual": {
+        "failedState": {
+          "title": "JS Drum Kit",
+          "hasKeysContainer": true,
+          "keyCount": 9,
+          "audioCount": 9,
+          "keysDisplay": "flex",
+          "keyABorderRadius": "5px",
+          "keyAHasPlayingClass": false,
+          "keyAHasErrorClass": false,
+          "keyAAriaInvalid": null,
+          "audioAReadyState": 0,
+          "audioAErrorCode": 4,
+          "audioACurrentTime": 0,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "fallbackVisible": false
+        },
+        "recoveredState": {
+          "title": "JS Drum Kit",
+          "hasKeysContainer": true,
+          "keyCount": 9,
+          "audioCount": 9,
+          "keysDisplay": "flex",
+          "keyABorderRadius": "5px",
+          "keyAHasPlayingClass": false,
+          "keyAHasErrorClass": false,
+          "keyAAriaInvalid": null,
+          "audioAReadyState": 0,
+          "audioAErrorCode": 4,
+          "audioACurrentTime": 0,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "fallbackVisible": false
+        },
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ]
+      }
+    }
+  }
+}

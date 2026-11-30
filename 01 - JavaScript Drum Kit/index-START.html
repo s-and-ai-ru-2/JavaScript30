@@ -59,7 +59,109 @@
   <audio data-key="76" src="sounds/tink.wav"></audio>
 
 <script>
+  function getFallbackBanner() {
+    let banner = document.querySelector('[data-drum-fallback]');
+    if (!banner) {
+      banner = document.createElement('p');
+      banner.className = 'drum-fallback';
+      banner.setAttribute('data-drum-fallback', '');
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      banner.hidden = true;
+      document.body.appendChild(banner);
+    }
+    return banner;
+  }
 
+  function showFallbackMessage(message) {
+    const banner = getFallbackBanner();
+    banner.textContent = message;
+    banner.hidden = false;
+  }
+
+  function hideFallbackIfRecovered() {
+    if (document.querySelector('.key--error')) return;
+    const banner = document.querySelector('[data-drum-fallback]');
+    if (banner) {
+      banner.textContent = '';
+      banner.hidden = true;
+    }
+  }
+
+  function markKeyError(key, audio) {
+    key.classList.remove('playing');
+    key.classList.add('key--error');
+    key.setAttribute('aria-invalid', 'true');
+    const soundLabel = key.querySelector('.sound')?.textContent?.trim() || 'sound';
+    const src = audio?.getAttribute('src') || 'audio file';
+    showFallbackMessage(
+      `Unable to load or play "${soundLabel}" (${src}). Restore the audio file and press the key again to retry.`
+    );
+  }
+
+  function clearKeyError(key) {
+    key.classList.remove('key--error');
+    key.removeAttribute('aria-invalid');
+    hideFallbackIfRecovered();
+  }
+
+  function removeTransition(e) {
+    if (e.propertyName !== 'transform') return;
+    e.target.classList.remove('playing');
+  }
+
+  function playSound(e) {
+    const audio = document.querySelector(`audio[data-key="${e.keyCode}"]`);
+    const key = document.querySelector(`div[data-key="${e.keyCode}"]`);
+    if (!audio || !key) return;
+
+    if (typeof HTMLMediaElement === 'undefined' || typeof audio.play !== 'function') {
+      markKeyError(key, audio);
+      showFallbackMessage('HTML5 audio playback is not supported in this browser.');
+      return;
+    }
+
+    if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+      audio.load();
+    }
+
+    key.classList.add('playing');
+    if (audio.readyState > 0) {
+      audio.currentTime = 0;
+    }
+
+    try {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => clearKeyError(key))
+          .catch(() => markKeyError(key, audio));
+      } else {
+        clearKeyError(key);
+      }
+    } catch {
+      markKeyError(key, audio);
+    }
+  }
+
+  const keys = Array.from(document.querySelectorAll('.key'));
+  keys.forEach((key) => key.addEventListener('transitionend', removeTransition));
+
+  const audios = Array.from(document.querySelectorAll('audio[data-key]'));
+  audios.forEach((audio) => {
+    const keyCode = audio.getAttribute('data-key');
+    const key = document.querySelector(`div[data-key="${keyCode}"]`);
+    if (!key) return;
+
+    audio.addEventListener('error', () => {
+      markKeyError(key, audio);
+    });
+    audio.addEventListener('canplay', () => {
+      clearKeyError(key);
+    });
+  });
+
+  window.addEventListener('keydown', playSound);
 </script>
 
 

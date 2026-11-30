@@ -49,3 +49,26 @@ kbd {
   letter-spacing: .1rem;
   color: #ffc600;
 }
+
+.key--error {
+  border-color: #ff4d4f;
+  box-shadow: 0 0 1rem rgba(255, 77, 79, 0.8);
+}
+
+.drum-fallback {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 1rem 1.6rem;
+  background: rgba(20, 20, 20, 0.92);
+  color: #ffffff;
+  border: 2px solid #ff4d4f;
+  border-radius: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  max-width: 90vw;
+  text-align: center;
+  z-index: 10;
+}
