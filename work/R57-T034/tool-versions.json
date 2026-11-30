@@ -1,0 +1,8 @@
+{
+  "node": "v26.8.2",
+  "npm": "11.19.1",
+  "playwright": "1.65.1",
+  "chromium": "159.0.8154.6",
+  "platform": "darwin arm64",
+  "recordedAt": "2026-11-30T18:42:00.852Z"
+}

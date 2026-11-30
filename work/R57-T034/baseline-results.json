@@ -1,0 +1,238 @@
+{
+  "mode": "baseline",
+  "target": "10 - Hold Shift and Check Checkboxes/index-START.html",
+  "lockedFixture": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "deviceScaleFactor": 1,
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "reducedMotion": "reduce"
+  },
+  "contextA": {
+    "contextLabel": "context-A",
+    "checkboxCount": 9,
+    "initial": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterFirstClick": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterShiftDown": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterShiftUp": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "stubbedExternalRequests": [],
+    "unexpectedExternalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "contextB": {
+    "contextLabel": "context-B",
+    "checkboxCount": 9,
+    "initial": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterFirstClick": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterShiftDown": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "afterShiftUp": {
+      "checkboxCount": 9,
+      "checked": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "lineThrough": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "inboxWidth": 400
+    },
+    "stubbedExternalRequests": [],
+    "unexpectedExternalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}
