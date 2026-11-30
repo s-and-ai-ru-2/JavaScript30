@@ -1,0 +1,28 @@
+{
+  "task": "R57-T021",
+  "baseline": "The START page had an empty script: dropdowns did not open on hover or keyboard focus, dropdown sublinks were unreachable by keyboard, and the bio image lacked an alt attribute.",
+  "expected": {
+    "keyboardFocus": "All 16 navigation controls are reachable by Tab in natural DOM order with visible :focus-visible outlines and no positive tabindex.",
+    "dropdownActivation": "Dropdowns open and close on focusin/focusout, the follow-along background tracks dropdown coordinates, Enter activates links, and Escape dismisses open dropdowns.",
+    "imageAccessibility": "The bio image provides an accessible alt attribute.",
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "imageAlt": "Wes Bos",
+    "totalLinks": 16,
+    "positiveTabindexCount": 0,
+    "tabTraversalVerified": true,
+    "focusVisibleVerified": true,
+    "enterActivationVerified": true,
+    "escapeDismissalVerified": true,
+    "reverseTraversalVerified": true,
+    "dropdownCoordsTrackingVerified": true,
+    "pageErrors": []
+  },
+  "outcome": "passed"
+}

@@ -1,0 +1,21 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "file": "26 - Stripe Follow Along Nav/index-START.html",
+  "input": "Tab through the document to reach and operate navigation controls.",
+  "expectedBeforeChange": "The START page has an empty script: dropdowns do not open on hover or keyboard focus, dropdown sublinks are unreachable by keyboard, and the bio image lacks an alt attribute.",
+  "actualBeforeChange": {
+    "totalLinks": 16,
+    "reachableLinksViaTab": 3,
+    "unreachableDropdownLinks": 13,
+    "dropdownBackgroundOpen": false,
+    "dropdownBackgroundOpacity": "0",
+    "dropdownOpensOnFocus": false,
+    "imageAlt": null,
+    "pageErrors": []
+  }
+}
