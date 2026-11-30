@@ -1,0 +1,40 @@
+{
+  "mode": "changed",
+  "target": "22 - Follow Along Link Highlighter/index-START.html",
+  "initialState": {
+    "linkCount": 19,
+    "highlightCount": 1,
+    "hasInitFn": true
+  },
+  "afterFirstHover": {
+    "highlightCount": 1,
+    "highlightWidth": "52.6875px",
+    "highlightHeight": "28px",
+    "highlightTransform": "translate(341.578px, 100px)",
+    "expectedWidth": "52.6875px",
+    "expectedHeight": "28px"
+  },
+  "afterSecondHover": {
+    "highlightCount": 1,
+    "highlightWidth": "60.7031px",
+    "highlightHeight": "28px",
+    "highlightTransform": "translate(574.969px, 100px)",
+    "expectedWidth": "60.703125px",
+    "expectedHeight": "28px"
+  },
+  "afterSecondInit": {
+    "highlightCount": 1,
+    "timerCount": 0,
+    "updatesAfterSingleHover": 1,
+    "highlightWidth": "100.703px",
+    "highlightHeight": "28px",
+    "highlightTransform": "translate(434.266px, 100px)",
+    "expectedWidth": "100.703125px",
+    "expectedHeight": "28px"
+  },
+  "afterCleanup": {
+    "highlightCount": 0
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

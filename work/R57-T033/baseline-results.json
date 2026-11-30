@@ -1,0 +1,29 @@
+{
+  "mode": "baseline",
+  "target": "22 - Follow Along Link Highlighter/index-START.html",
+  "initialState": {
+    "linkCount": 19,
+    "highlightCount": 0,
+    "hasInitFn": false
+  },
+  "afterFirstHover": {
+    "highlightCount": 0,
+    "highlightWidth": null,
+    "highlightHeight": null,
+    "highlightTransform": null,
+    "expectedWidth": "52.6875px",
+    "expectedHeight": "28px"
+  },
+  "afterSecondHover": {
+    "highlightCount": 0,
+    "highlightWidth": null,
+    "highlightHeight": null,
+    "highlightTransform": null,
+    "expectedWidth": "60.703125px",
+    "expectedHeight": "28px"
+  },
+  "afterSecondInit": null,
+  "afterCleanup": null,
+  "pageErrors": [],
+  "consoleErrors": []
+}

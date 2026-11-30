@@ -27,7 +27,54 @@
     </div>
 
   <script>
-    // 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀
+    let activeCleanup = null;
+
+    function initFollowAlongHighlighter() {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+      }
+
+      const triggers = document.querySelectorAll('a');
+      const highlight = document.createElement('span');
+      highlight.classList.add('highlight');
+      highlight.dataset.updates = '0';
+      document.body.appendChild(highlight);
+
+      const controller = new AbortController();
+
+      function highlightLink() {
+        const linkCoords = this.getBoundingClientRect();
+        const coords = {
+          width: linkCoords.width,
+          height: linkCoords.height,
+          top: linkCoords.top + window.scrollY,
+          left: linkCoords.left + window.scrollX
+        };
+
+        highlight.style.width = `${coords.width}px`;
+        highlight.style.height = `${coords.height}px`;
+        highlight.style.transform = `translate(${coords.left}px, ${coords.top}px)`;
+        highlight.dataset.updates = String(Number(highlight.dataset.updates || '0') + 1);
+      }
+
+      triggers.forEach((a) => {
+        a.addEventListener('mouseenter', highlightLink, { signal: controller.signal });
+      });
+
+      const cleanup = () => {
+        controller.abort();
+        highlight.remove();
+        if (activeCleanup === cleanup) {
+          activeCleanup = null;
+        }
+      };
+
+      activeCleanup = cleanup;
+      return cleanup;
+    }
+
+    window.initFollowAlongHighlighter = initFollowAlongHighlighter;
+    initFollowAlongHighlighter();
   </script>
 </body>
 </html>
