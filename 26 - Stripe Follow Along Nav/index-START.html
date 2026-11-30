@@ -17,7 +17,7 @@
         <a href="#">About Me</a>
         <div class="dropdown dropdown1">
           <div class="bio">
-            <img src="https://logo.clearbit.com/wesbos.com">
+            <img src="https://logo.clearbit.com/wesbos.com" alt="Wes Bos">
             <p>Wes Bos sure does love web development. He teaches things like JavaScript, CSS and BBQ. Wait. BBQ isn't part of web development. It should be though!</p>
           </div>
         </div>
@@ -218,9 +218,62 @@
   .button[href*=twitter] { background: #019FE9; }
   .button[href*=facebook] { background: #3B5998; }
   .button[href*=courses] { background: #ffc600; }
+
+  .cool > li > a:focus-visible,
+  .dropdown a:focus-visible {
+    outline: 3px solid #ffc600;
+    outline-offset: 2px;
+  }
 </style>
 
 <script>
+  const triggers = document.querySelectorAll('.cool > li');
+  const background = document.querySelector('.dropdownBackground');
+  const nav = document.querySelector('.top');
+
+  function handleEnter() {
+    this.classList.add('trigger-enter');
+    setTimeout(() => this.classList.contains('trigger-enter') && this.classList.add('trigger-enter-active'), 150);
+    background.classList.add('open');
+
+    const dropdown = this.querySelector('.dropdown');
+    const dropdownCoords = dropdown.getBoundingClientRect();
+    const navCoords = nav.getBoundingClientRect();
+
+    const coords = {
+      height: dropdownCoords.height,
+      width: dropdownCoords.width,
+      top: dropdownCoords.top - navCoords.top,
+      left: dropdownCoords.left - navCoords.left
+    };
+
+    background.style.setProperty('width', `${coords.width}px`);
+    background.style.setProperty('height', `${coords.height}px`);
+    background.style.setProperty('transform', `translate(${coords.left}px, ${coords.top}px)`);
+  }
+
+  function handleLeave() {
+    this.classList.remove('trigger-enter', 'trigger-enter-active');
+    background.classList.remove('open');
+  }
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('mouseenter', handleEnter);
+    trigger.addEventListener('mouseleave', handleLeave);
+    trigger.addEventListener('focusin', handleEnter);
+    trigger.addEventListener('focusout', function(e) {
+      if (!this.contains(e.relatedTarget)) {
+        handleLeave.call(this);
+      }
+    });
+    trigger.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        handleLeave.call(this);
+        const topLink = this.querySelector('a');
+        if (topLink) topLink.focus();
+      }
+    });
+  });
 </script>
 
 </body>
