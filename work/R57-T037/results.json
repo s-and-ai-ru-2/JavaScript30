@@ -1,0 +1,40 @@
+{
+  "task": "R57-T037",
+  "startedAt": "2026-11-30T11:39:31.700Z",
+  "passed": true,
+  "tools": {
+    "node": "v26.13.1",
+    "playwright": "^1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "inputs": {
+      "maliciousLookingText": "<img src=x onerror=\"window.__fixtureExecuted=true\">"
+    },
+    "expected": {
+      "originalLayout": "The START page has 25 horizontally scrollable items; the FINISHED page supports drag scrolling.",
+      "companion": "The full input appears as text with no injected image or executed handler."
+    },
+    "actual": {
+      "originalLayout": {
+        "itemCount": 25,
+        "firstItem": "01",
+        "overflowX": "scroll"
+      },
+      "dragEffect": {
+        "activeWhileDragging": true,
+        "scrollLeft": 1500
+      },
+      "companion": {
+        "value": "<img src=x onerror=\"window.__fixtureExecuted=true\">",
+        "text": "<img src=x onerror=\"window.__fixtureExecuted=true\">",
+        "injectedImages": 0,
+        "handlerExecuted": false
+      },
+      "screenshots": [
+        "work/R57-T037/text-rendering-payload.png"
+      ]
+    }
+  },
+  "pageErrors": []
+}

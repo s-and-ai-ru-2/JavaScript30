@@ -7,12 +7,15 @@
 </head>
 <body class="bod">
 
+  <a class="skip-link" href="#main-content">Skip to the nested event example</a>
+  <main id="main-content" tabindex="-1">
   <div class="one">
     <div class="two">
       <div class="three">
       </div>
     </div>
   </div>
+  </main>
 
 <style>
   html {
@@ -21,6 +24,23 @@
 
   *, *:before, *:after {
     box-sizing: inherit;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    color: #000;
+    background: #fff;
+    transform: translateY(calc(-100% - 1rem));
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid #000;
+    outline-offset: 3px;
   }
 
   div {

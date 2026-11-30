@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Text Rendering Companion</title>
+</head>
+<body>
+  <main>
+    <h1>Safe text rendering</h1>
+    <label for="fixture-text">Text to display</label>
+    <input id="fixture-text" type="text">
+    <p id="rendered-text" aria-live="polite"></p>
+  </main>
+  <script>
+    const input = document.querySelector('#fixture-text');
+    const output = document.querySelector('#rendered-text');
+
+    input.addEventListener('input', () => {
+      output.textContent = input.value;
+    });
+  </script>
+</body>
+</html>

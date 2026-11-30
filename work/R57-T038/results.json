@@ -1,0 +1,71 @@
+{
+  "task": "R57-T038",
+  "startedAt": "2026-11-30T11:39:33.625Z",
+  "passed": true,
+  "tools": {
+    "node": "v26.13.1",
+    "playwright": "^1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "inputs": {
+      "reducedMotion": "reduce",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        },
+        {
+          "width": 1280,
+          "height": 900
+        }
+      ]
+    },
+    "expected": {
+      "baseline": "The compass transitions in normal mode.",
+      "reducedMotion": "The compass transition is disabled while speed and units remain visible.",
+      "keyboard": "The skip link has a visible 3px focus indicator at mobile and desktop widths."
+    },
+    "actual": {
+      "baseline": {
+        "transitionDuration": "0.2s"
+      },
+      "visual": {
+        "speed": "0",
+        "units": "KM/H",
+        "arrowVisible": true
+      },
+      "viewportResults": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "focus": {
+            "active": true,
+            "inViewport": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          "screenshot": "work/R57-T038/keyboard-focus-390.png"
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "focus": {
+            "active": true,
+            "inViewport": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          "screenshot": "work/R57-T038/keyboard-focus-1280.png"
+        }
+      ]
+    }
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,38 @@
+{
+  "task": "R57-T036",
+  "startedAt": "2026-11-30T11:39:31.343Z",
+  "passed": true,
+  "tools": {
+    "node": "v26.13.1",
+    "playwright": "^1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "inputs": {
+      "secretSequence": "wesbos"
+    },
+    "expected": {
+      "starter": "The START page has no rendered text and links cornify.js.",
+      "interaction": "One cornify event and one unicorn are added after the complete sequence."
+    },
+    "actual": {
+      "starter": {
+        "title": "Key Detection",
+        "bodyText": "",
+        "scripts": [
+          "/12%20-%20Key%20Sequence%20Detection/cornify.js"
+        ]
+      },
+      "interaction": {
+        "keys": "wesbos",
+        "eventCount": 1,
+        "unicornCount": 1
+      },
+      "screenshots": [
+        "work/R57-T036/starter-page.png",
+        "work/R57-T036/secret-sequence-result.png"
+      ]
+    }
+  },
+  "pageErrors": []
+}

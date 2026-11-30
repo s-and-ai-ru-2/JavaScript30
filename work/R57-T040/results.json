@@ -1,0 +1,72 @@
+{
+  "task": "R57-T040",
+  "startedAt": "2026-11-30T11:39:34.536Z",
+  "passed": true,
+  "tools": {
+    "node": "v26.13.1",
+    "playwright": "^1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "inputs": {
+      "keyboard": "Tab, then Enter",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        },
+        {
+          "width": 1280,
+          "height": 900
+        }
+      ]
+    },
+    "expected": {
+      "tab": "Tab focuses the visible skip link with a 3px outline.",
+      "enter": "Enter moves focus to the nested event example without changing its three-level structure."
+    },
+    "actual": {
+      "viewportResults": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "focus": {
+            "active": true,
+            "text": "Skip to the nested event example",
+            "inViewport": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          },
+          "activation": {
+            "hash": "#main-content",
+            "focusedTarget": "main-content",
+            "nestedLevels": 1
+          },
+          "screenshot": "work/R57-T040/keyboard-focus-390.png"
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "focus": {
+            "active": true,
+            "text": "Skip to the nested event example",
+            "inViewport": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          },
+          "activation": {
+            "hash": "#main-content",
+            "focusedTarget": "main-content",
+            "nestedLevels": 1
+          },
+          "screenshot": "work/R57-T040/keyboard-focus-1280.png"
+        }
+      ]
+    }
+  },
+  "pageErrors": []
+}

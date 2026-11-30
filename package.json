@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test:course": "node tests/course/r57-t036.mjs && node tests/course/r57-t037.mjs && node tests/course/r57-t038.mjs && node tests/course/r57-t039.mjs && node tests/course/r57-t040.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
