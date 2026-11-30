@@ -1,0 +1,25 @@
+{
+  "task": "R57-T024",
+  "baseline": "The START page had an empty script with no button and no event handlers; ungarded repeated initialization would duplicate event listeners.",
+  "expected": {
+    "repeatInitialization": "Re-evaluating or calling initEventCapture() a second time is guarded: listeners and DOM nodes are not duplicated.",
+    "eventBubbling": "Clicking .three bubbles through .three, .two, .one in sequence exactly once.",
+    "onceBehavior": "Subsequent clicks do not re-trigger { once: true } listeners.",
+    "keyboardInteraction": "Interactive elements (.one, .two, .three, button) receive focus via Tab with visible outlines.",
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.10.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "actual": {
+    "repeatInitializationGuarded": true,
+    "eventBubblingVerified": true,
+    "onceBehaviorVerified": true,
+    "domNodesStable": true,
+    "keyboardAccessible": true,
+    "pageErrors": []
+  },
+  "outcome": "passed"
+}

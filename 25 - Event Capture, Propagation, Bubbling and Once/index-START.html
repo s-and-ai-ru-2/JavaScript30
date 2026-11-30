@@ -4,45 +4,144 @@
   <meta charset="UTF-8">
   <title>Understanding JavaScript's Capture</title>
   <link rel="icon" href="https://fav.farm/🔥" />
+  <style>
+    html {
+      box-sizing: border-box;
+    }
+
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: sans-serif;
+    }
+
+    div {
+      width: 100%;
+      padding: 60px;
+      box-sizing: border-box;
+      border-radius: 4px;
+    }
+
+    div:focus-visible, button:focus-visible {
+      outline: 3px solid #005fcc;
+      outline-offset: 2px;
+    }
+
+    .one {
+      background: thistle;
+    }
+
+    .two {
+      background: mistyrose;
+    }
+
+    .three {
+      background: coral;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid #999;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .log-panel {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f0f4f8;
+      border-radius: 4px;
+    }
+
+    #event-log {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+  </style>
 </head>
 <body class="bod">
 
-  <div class="one">
-    <div class="two">
-      <div class="three">
+  <div class="one" tabindex="0" role="button" aria-label="Outer Div One">
+    <div class="two" tabindex="0" role="button" aria-label="Middle Div Two">
+      <div class="three" tabindex="0" role="button" aria-label="Inner Div Three">
       </div>
     </div>
   </div>
 
-<style>
-  html {
-    box-sizing: border-box;
-  }
+  <button type="button">Click Me</button>
 
-  *, *:before, *:after {
-    box-sizing: inherit;
-  }
-
-  div {
-    width: 100%;
-    padding: 100px;
-  }
-
-  .one {
-    background: thistle;
-  }
-
-  .two {
-    background: mistyrose;
-  }
-
-  .three {
-    background: coral;
-  }
-</style>
+  <section class="log-panel" aria-label="Event Log Panel">
+    <strong>Captured Event Sequence:</strong>
+    <ul id="event-log" role="log"></ul>
+  </section>
 
 <script>
+  function initEventCapture() {
+    const root = document.querySelector('.bod') || document.body;
+    if (root.dataset.initialized === 'true') {
+      return false; // Idempotency guard: prevent duplicate listeners and duplicate setup
+    }
+    root.dataset.initialized = 'true';
 
+    const divs = document.querySelectorAll('div.one, div.two, div.three');
+    const button = document.querySelector('button');
+    const logList = document.querySelector('#event-log');
+
+    window.__eventLogs = window.__eventLogs || [];
+
+    function logText(e) {
+      const cls = this.classList.contains('three') ? 'three' : this.classList.contains('two') ? 'two' : 'one';
+      console.log(cls);
+      window.__eventLogs.push(cls);
+      if (logList) {
+        const item = document.createElement('li');
+        item.textContent = cls;
+        logList.appendChild(item);
+      }
+    }
+
+    divs.forEach(div => {
+      div.addEventListener('click', logText, {
+        capture: false,
+        once: true
+      });
+      div.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    });
+
+    if (button) {
+      button.addEventListener('click', () => {
+        console.log('Click!!!');
+        window.__eventLogs.push('Click!!!');
+        if (logList) {
+          const item = document.createElement('li');
+          item.textContent = 'Click!!!';
+          logList.appendChild(item);
+        }
+      }, {
+        once: true
+      });
+    }
+
+    return true;
+  }
+
+  // Expose init function globally for idempotency regression testing
+  window.initEventCapture = initEventCapture;
+
+  // Initialize on load
+  initEventCapture();
 </script>
 </body>
 </html>
