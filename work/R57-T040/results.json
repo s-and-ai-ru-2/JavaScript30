@@ -1,0 +1,81 @@
+{
+  "taskId": "R57-T040",
+  "pagePath": "/25%20-%20Event%20Capture,%20Propagation,%20Bubbling%20and%20Once/index-START.html",
+  "baseline": "The START page had three nested colored divs and no keyboard focus stops.",
+  "inputs": {
+    "keyboardSequence": [
+      "Tab",
+      "Enter"
+    ],
+    "viewportWidths": [
+      1280,
+      375
+    ]
+  },
+  "expected": {
+    "firstTabStop": "Skip to content link with visible focus.",
+    "enter": "Moves focus to main content and updates the hash.",
+    "coloredRegions": [
+      "rgb(216, 191, 216)",
+      "rgb(255, 228, 225)",
+      "rgb(255, 127, 80)"
+    ]
+  },
+  "actual": {
+    "layouts": [
+      {
+        "width": 1280,
+        "linkState": {
+          "active": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "top": 16
+        },
+        "activeElement": "main-content",
+        "colors": [
+          "rgb(216, 191, 216)",
+          "rgb(255, 228, 225)",
+          "rgb(255, 127, 80)"
+        ],
+        "hash": "#main-content",
+        "mainOutlineWidth": "3px",
+        "mainTabIndex": -1,
+        "regionWidths": [
+          1264,
+          1064,
+          864
+        ]
+      },
+      {
+        "width": 375,
+        "linkState": {
+          "active": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "top": 16
+        },
+        "activeElement": "main-content",
+        "colors": [
+          "rgb(216, 191, 216)",
+          "rgb(255, 228, 225)",
+          "rgb(255, 127, 80)"
+        ],
+        "hash": "#main-content",
+        "mainOutlineWidth": "3px",
+        "mainTabIndex": -1,
+        "regionWidths": [
+          359,
+          200,
+          200
+        ]
+      }
+    ]
+  },
+  "pageErrors": [],
+  "passed": true,
+  "failure": null,
+  "toolVersions": {
+    "node": "v22.14.0",
+    "playwrightChromium": "159.0.8154.6"
+  }
+}

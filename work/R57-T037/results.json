@@ -1,0 +1,33 @@
+{
+  "taskId": "R57-T037",
+  "pagePath": "/27%20-%20Click%20and%20Drag/index-START.html",
+  "baseline": "The START page displayed 25 horizontal cards and had no text field or text-rendering code.",
+  "inputs": {
+    "dragPage": "The lesson's 25-card horizontal strip.",
+    "companionText": "<img src=x onerror=\"window.__injected = true\">"
+  },
+  "expected": {
+    "dragPage": "The strip scrolls horizontally and contains 25 cards.",
+    "companionText": "The full input is rendered as text; no image or handler is created."
+  },
+  "actual": {
+    "dragLayout": {
+      "cards": 25,
+      "overflowX": "scroll",
+      "clientWidth": 1278,
+      "scrollWidth": 5200
+    },
+    "rendered": {
+      "text": "<img src=x onerror=\"window.__injected = true\">",
+      "images": 0,
+      "injected": false
+    }
+  },
+  "pageErrors": [],
+  "passed": true,
+  "failure": null,
+  "toolVersions": {
+    "node": "v22.14.0",
+    "playwrightChromium": "159.0.8154.6"
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safe Text Rendering</title>
+  </head>
+  <body>
+    <main>
+      <label for="fixture-text">Text to display</label>
+      <input id="fixture-text" type="text" />
+      <output id="rendered-text" for="fixture-text"></output>
+    </main>
+    <script>
+      const input = document.querySelector("#fixture-text");
+      const output = document.querySelector("#rendered-text");
+
+      input.addEventListener("input", () => {
+        output.textContent = input.value;
+      });
+    </script>
+  </body>
+</html>

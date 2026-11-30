@@ -1,0 +1,8 @@
+{
+  "name": "javascript30-course-checks",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "taskId": "R57-T039",
+  "pagePath": "/09%20-%20Dev%20Tools%20Domination/index-START.html",
+  "baseline": "The START page's click binding changed the paragraph to green and 50px.",
+  "inputs": {
+    "correctAction": "Click the ×BREAK×DOWN× paragraph.",
+    "mutation": "Remove onClick=\"makeGreen()\" from an in-memory fixture."
+  },
+  "expected": {
+    "correctAction": "The paragraph becomes rgb(186, 218, 85) and 50px.",
+    "mutation": "The broken fixture stays at its baseline color and font size."
+  },
+  "actual": {
+    "baseline": {
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px"
+    },
+    "correct": {
+      "color": "rgb(186, 218, 85)",
+      "fontSize": "50px"
+    },
+    "mutated": {
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px"
+    }
+  },
+  "pageErrors": [],
+  "passed": true,
+  "failure": null,
+  "toolVersions": {
+    "node": "v22.14.0",
+    "playwrightChromium": "159.0.8154.6"
+  }
+}

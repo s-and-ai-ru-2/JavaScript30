@@ -1,0 +1,24 @@
+{
+  "taskId": "R57-T036",
+  "pagePath": "/12%20-%20Key%20Sequence%20Detection/index-START.html",
+  "baseline": "The START page loaded cornify.js but had no keyup handler; typing wesbos did nothing.",
+  "inputs": {
+    "unsuccessfulPrefix": "wesbo",
+    "secretSequence": "wesbos"
+  },
+  "expected": {
+    "unsuccessfulPrefix": "No counter or unicorn is created.",
+    "completeSequence": "One unicorn is created and the counter reads 'You cornified!'."
+  },
+  "actual": {
+    "counter": "You cornified!",
+    "unicorns": 1
+  },
+  "pageErrors": [],
+  "passed": true,
+  "failure": null,
+  "toolVersions": {
+    "node": "v22.14.0",
+    "playwrightChromium": "159.0.8154.6"
+  }
+}

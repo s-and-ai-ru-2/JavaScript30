@@ -1,0 +1,48 @@
+{
+  "taskId": "R57-T038",
+  "pagePath": "/21%20-%20Geolocation/index-START.html",
+  "baseline": "The START page was static with no focusable control; the compass declared a 0.2s transition.",
+  "inputs": {
+    "reducedMotion": "reduce",
+    "viewportWidths": [
+      1280,
+      375
+    ]
+  },
+  "expected": {
+    "arrowTransitionDuration": "0s",
+    "focusOutline": "Visible on the static compass/speed region at both widths.",
+    "speed": "0 KM/H"
+  },
+  "actual": {
+    "layouts": [
+      {
+        "width": 1280,
+        "activeElement": "main",
+        "arrowTransitionDuration": "0s",
+        "arrowVisible": true,
+        "focusOutlineStyle": "solid",
+        "focusOutlineWidth": "3px",
+        "speed": "0 KM/H",
+        "speedVisible": true
+      },
+      {
+        "width": 375,
+        "activeElement": "main",
+        "arrowTransitionDuration": "0s",
+        "arrowVisible": true,
+        "focusOutlineStyle": "solid",
+        "focusOutlineWidth": "3px",
+        "speed": "0 KM/H",
+        "speedVisible": true
+      }
+    ]
+  },
+  "pageErrors": [],
+  "passed": true,
+  "failure": null,
+  "toolVersions": {
+    "node": "v22.14.0",
+    "playwrightChromium": "159.0.8154.6"
+  }
+}
