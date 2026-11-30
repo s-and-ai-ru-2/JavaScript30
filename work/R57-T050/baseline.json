@@ -1,0 +1,18 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "input": {
+    "action": "Dispatch voiceschanged, then click #speak.",
+    "speechSynthesis": "Stubbed"
+  },
+  "expectedBeforeChange": "The START page has no voice-population or Speak event listeners.",
+  "actualBeforeChange": {
+    "voiceOptionCountAfterEvent": 1,
+    "speakCallsAfterClick": 0,
+    "pageErrors": []
+  }
+}

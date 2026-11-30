@@ -1,0 +1,44 @@
+{
+  "task": "R57-T050",
+  "baseline": "The base START page rendered the voice controls but had no voiceschanged, Speak, Stop, or option event listeners.",
+  "expected": {
+    "visibleControls": [
+      "#voices",
+      "#stop",
+      "#speak"
+    ],
+    "englishVoiceOption": "English Test Voice (en-US)",
+    "speakClick": "Calls speechSynthesis.speak once with the current text, rate, and selected voice.",
+    "stopClick": "Cancels speech without starting another utterance.",
+    "mutation": "Removing the Speak click binding makes the behavioral assertion fail with 0 calls instead of 1.",
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "actual": {
+    "voiceOptions": [
+      "Select A Voice",
+      "English Test Voice (en-US)"
+    ],
+    "spoken": {
+      "text": "A tested phrase.",
+      "rate": "1.7",
+      "pitch": 1,
+      "voice": "English Test Voice"
+    },
+    "stop": {
+      "spokenCount": 4,
+      "cancels": 5
+    }
+  },
+  "mutation": {
+    "fixture": "in-memory response with only the Speak click listener removed",
+    "speakCalls": 0,
+    "normalAssertionWouldFail": true,
+    "assertionMessage": "Speak should start one utterance\n\n0 !== 1\n"
+  },
+  "outcome": "passed"
+}
