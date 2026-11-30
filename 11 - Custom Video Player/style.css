@@ -19,6 +19,7 @@ body {
 }
 
 .player {
+  width: 100%;
   max-width: 750px;
   border: 5px solid rgba(0,0,0,0.2);
   box-shadow: 0 0 20px rgba(0,0,0,0.2);
@@ -74,12 +75,26 @@ body {
   background: rgba(0,0,0,0.1);
 }
 
-.player:hover .player__controls {
+.player:hover .player__controls,
+.player:focus-within .player__controls,
+.player.is-paused .player__controls {
   transform: translateY(0);
 }
 
-.player:hover .progress {
+.player:hover .progress,
+.player:focus-within .progress,
+.player.is-paused .progress {
   height: 15px;
+}
+
+@media (hover: none), (max-width: 768px) {
+  .player__controls {
+    transform: translateY(0);
+  }
+
+  .progress {
+    height: 15px;
+  }
 }
 
 .player__controls > * {

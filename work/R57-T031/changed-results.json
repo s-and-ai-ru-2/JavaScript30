@@ -1,0 +1,262 @@
+{
+  "mode": "changed",
+  "targetUrl": "11 - Custom Video Player/index.html",
+  "inputs": {
+    "mobileViewport": {
+      "width": 360,
+      "height": 800
+    },
+    "desktopViewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "expectedVsActual": {
+    "mobile": {
+      "expected": {
+        "hasHorizontalOverflow": false,
+        "controlsWithinPlayer": true,
+        "toggleWithinViewport": true,
+        "allControlsFitHorizontally": true,
+        "contentOrderCorrect": true,
+        "toggleWorked": true,
+        "noPageErrors": true
+      },
+      "actual": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "layout": {
+          "innerWidth": 360,
+          "innerHeight": 800,
+          "scrollWidth": 360,
+          "scrollHeight": 800,
+          "hasHorizontalOverflow": false,
+          "hasViewportMeta": true,
+          "bodyDisplay": "flex",
+          "playerComputedWidth": "360px",
+          "controlsTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "playerRect": {
+            "left": 0,
+            "top": 297.11,
+            "right": 360,
+            "bottom": 502.89,
+            "width": 360,
+            "height": 205.78
+          },
+          "videoRect": {
+            "left": 5,
+            "top": 302.11,
+            "right": 355,
+            "bottom": 497.89,
+            "width": 350,
+            "height": 195.78
+          },
+          "controlsRect": {
+            "left": 5,
+            "top": 452.89,
+            "right": 355,
+            "bottom": 497.89,
+            "width": 350,
+            "height": 45
+          },
+          "progressRect": {
+            "left": 5,
+            "top": 452.89,
+            "right": 355,
+            "bottom": 467.89,
+            "width": 350,
+            "height": 15
+          },
+          "toggleRect": {
+            "left": 5,
+            "top": 467.89,
+            "right": 55,
+            "bottom": 497.89,
+            "width": 50,
+            "height": 30
+          },
+          "sliderRects": [
+            {
+              "name": "volume",
+              "rect": {
+                "left": 60,
+                "top": 467.89,
+                "right": 150,
+                "bottom": 497.89,
+                "width": 90,
+                "height": 30
+              }
+            },
+            {
+              "name": "playbackRate",
+              "rect": {
+                "left": 160,
+                "top": 467.89,
+                "right": 250,
+                "bottom": 497.89,
+                "width": 90,
+                "height": 30
+              }
+            }
+          ],
+          "skipRects": [
+            {
+              "skip": "-10",
+              "rect": {
+                "left": 255,
+                "top": 467.89,
+                "right": 305,
+                "bottom": 497.89,
+                "width": 50,
+                "height": 30
+              }
+            },
+            {
+              "skip": "25",
+              "rect": {
+                "left": 305,
+                "top": 467.89,
+                "right": 355,
+                "bottom": 497.89,
+                "width": 50,
+                "height": 30
+              }
+            }
+          ],
+          "controlsWithinPlayer": true,
+          "toggleWithinViewport": true,
+          "allControlsFitHorizontally": true,
+          "contentOrderCorrect": true
+        },
+        "toggleWorked": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    "desktop": {
+      "expected": {
+        "hasHorizontalOverflow": false,
+        "controlsWithinPlayer": true,
+        "toggleWithinViewport": true,
+        "allControlsFitHorizontally": true,
+        "contentOrderCorrect": true,
+        "toggleWorked": true,
+        "noPageErrors": true
+      },
+      "actual": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "layout": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "scrollWidth": 1280,
+          "scrollHeight": 800,
+          "hasHorizontalOverflow": false,
+          "hasViewportMeta": true,
+          "bodyDisplay": "flex",
+          "playerComputedWidth": "750px",
+          "controlsTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "playerRect": {
+            "left": 265,
+            "top": 188.03,
+            "right": 1015,
+            "bottom": 611.97,
+            "width": 750,
+            "height": 423.94
+          },
+          "videoRect": {
+            "left": 270,
+            "top": 193.03,
+            "right": 1010,
+            "bottom": 606.97,
+            "width": 740,
+            "height": 413.94
+          },
+          "controlsRect": {
+            "left": 270,
+            "top": 561.97,
+            "right": 1010,
+            "bottom": 606.97,
+            "width": 740,
+            "height": 45
+          },
+          "progressRect": {
+            "left": 270,
+            "top": 561.97,
+            "right": 1010,
+            "bottom": 576.97,
+            "width": 740,
+            "height": 15
+          },
+          "toggleRect": {
+            "left": 270,
+            "top": 576.97,
+            "right": 320,
+            "bottom": 606.97,
+            "width": 50,
+            "height": 30
+          },
+          "sliderRects": [
+            {
+              "name": "volume",
+              "rect": {
+                "left": 325,
+                "top": 576.97,
+                "right": 610,
+                "bottom": 606.97,
+                "width": 285,
+                "height": 30
+              }
+            },
+            {
+              "name": "playbackRate",
+              "rect": {
+                "left": 620,
+                "top": 576.97,
+                "right": 905,
+                "bottom": 606.97,
+                "width": 285,
+                "height": 30
+              }
+            }
+          ],
+          "skipRects": [
+            {
+              "skip": "-10",
+              "rect": {
+                "left": 910,
+                "top": 576.97,
+                "right": 960,
+                "bottom": 606.97,
+                "width": 50,
+                "height": 30
+              }
+            },
+            {
+              "skip": "25",
+              "rect": {
+                "left": 960,
+                "top": 576.97,
+                "right": 1010,
+                "bottom": 606.97,
+                "width": 50,
+                "height": 30
+              }
+            }
+          ],
+          "controlsWithinPlayer": true,
+          "toggleWithinViewport": true,
+          "allControlsFitHorizontally": true,
+          "contentOrderCorrect": true
+        },
+        "toggleWorked": true,
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    }
+  }
+}
