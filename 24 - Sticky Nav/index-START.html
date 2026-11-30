@@ -23,6 +23,8 @@
     </ul>
   </nav>
 
+  <p id="sticky-fallback-note" class="sticky-fallback-note" role="status" hidden></p>
+
   <div class="site-wrap">
 
     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore tempora rerum, est autem cupiditate, corporis a qui libero ipsum delectus quidem dolor at nulla, adipisci veniam in reiciendis aut asperiores omnis blanditiis quod quas laborum nam! Fuga ad tempora in aspernatur pariatur fugit quibusdam dolores sunt esse magni, ut, dignissimos.</p>
@@ -55,7 +57,53 @@
   </div>
 
 <script>
+  (function initStickyNav() {
+    const nav = document.querySelector('#main');
+    const fallbackNote = document.querySelector('#sticky-fallback-note');
+    if (!nav) return;
 
+    const supportsSticky =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('position', 'sticky');
+    const supportsObserver = typeof window.IntersectionObserver === 'function';
+
+    if (!supportsSticky || !supportsObserver) {
+      nav.dataset.stickyMode = 'unsupported';
+      document.body.classList.remove('fixed-nav');
+      if (fallbackNote) {
+        fallbackNote.textContent =
+          'Sticky navigation is unavailable in this browser (requires CSS position: sticky and IntersectionObserver). The navigation bar remains at the top of the article.';
+        fallbackNote.hidden = false;
+      }
+      return;
+    }
+
+    nav.dataset.stickyMode = 'supported';
+    if (fallbackNote) {
+      fallbackNote.hidden = true;
+    }
+
+    const sentinel = document.createElement('div');
+    sentinel.className = 'sticky-sentinel';
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.height = '1px';
+    sentinel.style.marginTop = '-1px';
+    sentinel.style.pointerEvents = 'none';
+    nav.parentNode.insertBefore(sentinel, nav);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const isStuck = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        document.body.classList.toggle('fixed-nav', isStuck);
+      },
+      { threshold: [0] }
+    );
+
+    observer.observe(sentinel);
+  })();
 </script>
 
 </body>

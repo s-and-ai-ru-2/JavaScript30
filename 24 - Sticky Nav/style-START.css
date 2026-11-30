@@ -86,3 +86,36 @@ nav a {
   transition: all 0.2s;
   text-transform: uppercase;
 }
+
+@supports (position: sticky) {
+  nav#main[data-sticky-mode="supported"] {
+    position: sticky;
+    top: 0;
+  }
+}
+
+body.fixed-nav .site-wrap {
+  transform: scale(1);
+}
+
+body.fixed-nav nav#main {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.fixed-nav li.logo {
+  max-width: 500px;
+}
+
+.sticky-fallback-note {
+  margin: 0;
+  padding: 10px 20px;
+  background: #fff3cd;
+  color: #4a3800;
+  border-bottom: 2px solid #e0c46c;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.sticky-fallback-note[hidden] {
+  display: none;
+}
