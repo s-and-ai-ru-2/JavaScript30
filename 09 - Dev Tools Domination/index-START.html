@@ -4,10 +4,27 @@
   <meta charset="UTF-8">
   <title>Console Tricks!</title>
   <link rel="icon" href="https://fav.farm/🔥" />
+  <style>
+    p {
+      cursor: pointer;
+      display: inline-block;
+      user-select: none;
+      padding: 4px 8px;
+    }
+    p:focus-visible {
+      outline: 3px solid #005fcc;
+      outline-offset: 4px;
+    }
+    #profile-output {
+      margin-top: 16px;
+      font-family: sans-serif;
+    }
+  </style>
 </head>
 <body>
 
-  <p onClick="makeGreen()">×BREAK×DOWN×</p>
+  <p role="button" tabindex="0" onClick="makeGreen()" onkeydown="handleKeyDown(event)">×BREAK×DOWN×</p>
+  <div id="profile-output" role="status" aria-live="polite"></div>
 
   <script>
     const dogs = [{ name: 'Snickers', age: 2 }, { name: 'hugo', age: 8 }];
@@ -18,29 +35,84 @@
       p.style.fontSize = '50px';
     }
 
+    function handleKeyDown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        makeGreen();
+      }
+    }
+
     // Regular
+    console.log('hello');
 
     // Interpolated
+    console.log('Hello I am a %s string!', '💩');
 
     // Styled
+    // console.log('%c I am some great text', 'font-size:50px; background:red; text-shadow: 10px 10px 0 blue')
 
     // warning!
+    console.warn('OH NOOO');
 
     // Error :|
+    console.error('Shit!');
 
     // Info
+    console.info('Crocodiles eat 3-4 people per year');
 
     // Testing
+    const p = document.querySelector('p');
+
+    console.assert(p.classList.contains('ouch'), 'That is wrong!');
 
     // clearing
+    // console.clear();
 
     // Viewing DOM Elements
+    console.log(p);
+    console.dir(p);
 
     // Grouping together
+    dogs.forEach(dog => {
+      console.groupCollapsed(`${dog.name}`);
+      console.log(`This is ${dog.name}`);
+      console.log(`${dog.name} is ${dog.age} years old`);
+      console.log(`${dog.name} is ${dog.age * 7} dog years old`);
+      console.groupEnd(`${dog.name}`);
+    });
 
     // counting
+    console.count('Wes');
+    console.count('Wes');
+    console.count('Steve');
+    console.count('Steve');
+    console.count('Wes');
+    console.count('Steve');
+    console.count('Wes');
+    console.count('Steve');
+    console.count('Steve');
+    console.count('Steve');
+    console.count('Steve');
+    console.count('Steve');
 
-    // timing
+    // timing & deterministic data fetch
+    console.time('fetching data');
+    const endpoint = window.__DATA_ENDPOINT__ || 'data/profile.json';
+    fetch(endpoint)
+      .then(data => data.json())
+      .then(data => {
+        console.timeEnd('fetching data');
+        console.log(data);
+        const output = document.getElementById('profile-output');
+        if (output) {
+          output.textContent = `${data.name} (@${data.login}) - ${data.bio}`;
+        }
+      })
+      .catch(err => {
+        console.error('Fetch error:', err);
+      });
+
+    console.table(dogs);
 
   </script>
 </body>
