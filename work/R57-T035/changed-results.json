@@ -1,0 +1,249 @@
+{
+  "mode": "changed",
+  "targetUrl": "02 - JS and CSS Clock/index-START.html",
+  "inputs": {
+    "supportedScenario": "Default Chromium environment with standard CSS transforms, Date, and setInterval",
+    "unsupportedTransformScenario": "Simulated CSS.supports(\"transform\", ...) === false via page.addInitScript",
+    "unavailableCssApiScenario": "Simulated window.CSS === undefined via page.addInitScript",
+    "tickWaitMs": 1200
+  },
+  "expectedVsActual": {
+    "supported": {
+      "expected": {
+        "hasClock": true,
+        "hasClockFace": true,
+        "handCount": 3,
+        "bodyDisplay": "flex",
+        "clockBorderRadius": "50%",
+        "handTransformOrigin": "150px 3px",
+        "handTransitionDuration": "0.05s",
+        "allHandsRotated": true,
+        "secondHandAdvancesAfterTick": true,
+        "noFallbackShown": true,
+        "noPageErrors": true
+      },
+      "actual": {
+        "initialSnapshot": {
+          "title": "JS + CSS Clock",
+          "hasClock": true,
+          "hasClockFace": true,
+          "handCount": 3,
+          "hasHourHand": true,
+          "hasMinHand": true,
+          "hasSecondHand": true,
+          "hasFallback": false,
+          "fallbackRole": null,
+          "fallbackText": null,
+          "clockCss": {
+            "display": "block",
+            "position": "relative",
+            "transform": "none",
+            "transformOrigin": "190px 190px",
+            "transitionDuration": "0s",
+            "borderRadius": "50%",
+            "width": 380,
+            "height": 380,
+            "inlineTransform": ""
+          },
+          "hourHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0.913545, -0.406737, 0.406737, 0.913545, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 139.47222900390625,
+            "height": 66.49176025390625,
+            "inlineTransform": "rotate(696deg)"
+          },
+          "minHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(-0.973976, 0.226651, -0.226651, -0.973976, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 147.456298828125,
+            "height": 39.841552734375,
+            "inlineTransform": "rotate(166.9deg)"
+          },
+          "secondHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0.913545, 0.406737, -0.406737, 0.913545, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 139.47222900390625,
+            "height": 66.49176025390625,
+            "inlineTransform": "rotate(384deg)"
+          },
+          "bodyDisplay": "flex",
+          "fallbackVisible": false
+        },
+        "afterTickSnapshot": {
+          "hourInlineTransform": "rotate(696deg)",
+          "minInlineTransform": "rotate(167deg)",
+          "secondInlineTransform": "rotate(390deg)",
+          "secondComputedTransform": "matrix(0.866025, 0.5, -0.5, 0.866025, 0, 0)"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    "unsupportedTransform": {
+      "expected": {
+        "noPageErrors": true,
+        "fallbackShown": true,
+        "fallbackVisible": true,
+        "fallbackRole": "status",
+        "handsNotAnimated": true
+      },
+      "actual": {
+        "initialSnapshot": {
+          "title": "JS + CSS Clock",
+          "hasClock": true,
+          "hasClockFace": true,
+          "handCount": 3,
+          "hasHourHand": true,
+          "hasMinHand": true,
+          "hasSecondHand": true,
+          "hasFallback": true,
+          "fallbackRole": "status",
+          "fallbackText": "Your browser does not support CSS transforms or required timing APIs to animate the analog clock.",
+          "clockCss": {
+            "display": "block",
+            "position": "relative",
+            "transform": "none",
+            "transformOrigin": "190px 190px",
+            "transitionDuration": "0s",
+            "borderRadius": "50%",
+            "width": 380,
+            "height": 380,
+            "inlineTransform": ""
+          },
+          "hourHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "minHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "secondHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "bodyDisplay": "flex",
+          "fallbackVisible": true
+        },
+        "afterTickSnapshot": {
+          "hourInlineTransform": "",
+          "minInlineTransform": "",
+          "secondInlineTransform": "",
+          "secondComputedTransform": "matrix(0, 1, -1, 0, 0, 0)"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    "unavailableCssApi": {
+      "expected": {
+        "noPageErrors": true,
+        "fallbackShown": true,
+        "fallbackVisible": true,
+        "fallbackRole": "status",
+        "handsNotAnimated": true
+      },
+      "actual": {
+        "initialSnapshot": {
+          "title": "JS + CSS Clock",
+          "hasClock": true,
+          "hasClockFace": true,
+          "handCount": 3,
+          "hasHourHand": true,
+          "hasMinHand": true,
+          "hasSecondHand": true,
+          "hasFallback": true,
+          "fallbackRole": "status",
+          "fallbackText": "Your browser does not support CSS transforms or required timing APIs to animate the analog clock.",
+          "clockCss": {
+            "display": "block",
+            "position": "relative",
+            "transform": "none",
+            "transformOrigin": "190px 190px",
+            "transitionDuration": "0s",
+            "borderRadius": "50%",
+            "width": 380,
+            "height": 380,
+            "inlineTransform": ""
+          },
+          "hourHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "minHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "secondHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "matrix(0, 1, -1, 0, 0, 0)",
+            "transformOrigin": "150px 3px",
+            "transitionDuration": "0.05s",
+            "borderRadius": "0px",
+            "width": 6,
+            "height": 150,
+            "inlineTransform": ""
+          },
+          "bodyDisplay": "flex",
+          "fallbackVisible": true
+        },
+        "afterTickSnapshot": {
+          "hourInlineTransform": "",
+          "minInlineTransform": "",
+          "secondInlineTransform": "",
+          "secondComputedTransform": "matrix(0, 1, -1, 0, 0, 0)"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    }
+  }
+}

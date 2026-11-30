@@ -1,0 +1,159 @@
+{
+  "mode": "baseline",
+  "targetUrl": "02 - JS and CSS Clock/index-START.html",
+  "inputs": {
+    "supportedScenario": "Default Chromium environment with standard CSS transforms, Date, and setInterval",
+    "unsupportedScenario": "Simulated CSS.supports(\"transform\", ...) === false via page.addInitScript",
+    "tickWaitMs": 1200
+  },
+  "expectedVsActual": {
+    "supported": {
+      "expected": {
+        "hasClock": true,
+        "hasClockFace": true,
+        "handCount": 3,
+        "noPageErrors": true,
+        "transformsSetAndUpdatedOnTick": true,
+        "noFallbackShown": true
+      },
+      "actual": {
+        "initialSnapshot": {
+          "title": "JS + CSS Clock",
+          "hasClock": true,
+          "hasClockFace": true,
+          "handCount": 3,
+          "hasHourHand": true,
+          "hasMinHand": true,
+          "hasSecondHand": true,
+          "hasFallback": false,
+          "fallbackText": null,
+          "clockCss": {
+            "display": "block",
+            "position": "relative",
+            "transform": "none",
+            "transformOrigin": "190px 190px",
+            "transitionDuration": "0s",
+            "borderRadius": "50%",
+            "width": 380,
+            "height": 380,
+            "inlineTransform": ""
+          },
+          "hourHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "minHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "secondHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "bodyDisplay": "flex"
+        },
+        "afterTickSnapshot": {
+          "hourInlineTransform": "",
+          "minInlineTransform": "",
+          "secondInlineTransform": "",
+          "secondComputedTransform": "none"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    },
+    "unsupported": {
+      "expected": {
+        "noPageErrors": true,
+        "fallbackShown": true
+      },
+      "actual": {
+        "initialSnapshot": {
+          "title": "JS + CSS Clock",
+          "hasClock": true,
+          "hasClockFace": true,
+          "handCount": 3,
+          "hasHourHand": true,
+          "hasMinHand": true,
+          "hasSecondHand": true,
+          "hasFallback": false,
+          "fallbackText": null,
+          "clockCss": {
+            "display": "block",
+            "position": "relative",
+            "transform": "none",
+            "transformOrigin": "190px 190px",
+            "transitionDuration": "0s",
+            "borderRadius": "50%",
+            "width": 380,
+            "height": 380,
+            "inlineTransform": ""
+          },
+          "hourHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "minHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "secondHandCss": {
+            "display": "block",
+            "position": "absolute",
+            "transform": "none",
+            "transformOrigin": "75px 3px",
+            "transitionDuration": "0s",
+            "borderRadius": "0px",
+            "width": 150,
+            "height": 6,
+            "inlineTransform": ""
+          },
+          "bodyDisplay": "flex"
+        },
+        "afterTickSnapshot": {
+          "hourInlineTransform": "",
+          "minInlineTransform": "",
+          "secondInlineTransform": "",
+          "secondComputedTransform": "none"
+        },
+        "pageErrors": [],
+        "consoleErrors": []
+      }
+    }
+  }
+}
