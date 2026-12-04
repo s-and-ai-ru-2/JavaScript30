@@ -1,0 +1,73 @@
+{
+  "task": "R57-T049",
+  "baseline": "The assigned LocalStorage START page is static and has no animation, but the form inputs suppress their outline without replacement.",
+  "expected": {
+    "reducedMotion": "All form controls remain visible and usable; the page has no running animations.",
+    "keyboardFocus": "Both form inputs show a solid 3px outline after keyboard navigation at both widths.",
+    "pageErrors": []
+  },
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "actual": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "itemFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(25, 53, 73)"
+      },
+      "submitFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px"
+      },
+      "layout": {
+        "reducedMotion": true,
+        "animationCount": 0,
+        "pageWidth": 1280,
+        "viewportWidth": 1280
+      }
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "itemFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(25, 53, 73)"
+      },
+      "submitFocus": {
+        "focused": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px"
+      },
+      "layout": {
+        "reducedMotion": true,
+        "animationCount": 0,
+        "pageWidth": 375,
+        "viewportWidth": 375
+      }
+    }
+  ],
+  "outcome": "passed"
+}

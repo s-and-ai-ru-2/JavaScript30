@@ -1,0 +1,21 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "input": {
+    "viewport": { "width": 375, "height": 812 },
+    "reducedMotion": "reduce",
+    "keyboardAction": "Tab"
+  },
+  "expectedBeforeChange": "The page is static, but form controls need a visible keyboard focus style.",
+  "actualBeforeChange": {
+    "focusOutlineStyle": "none",
+    "focusOutlineWidth": "0px",
+    "animationCount": 0,
+    "pageWidth": 375,
+    "pageErrors": []
+  }
+}

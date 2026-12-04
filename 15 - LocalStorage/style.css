@@ -79,3 +79,8 @@ h2 {
   outline: 0;
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
+
+.add-items input:focus-visible {
+  outline: 3px solid #193549;
+  outline-offset: 2px;
+}
