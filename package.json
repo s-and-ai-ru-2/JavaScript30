@@ -1,0 +1,9 @@
+{
+  "name": "javascript30-course-checks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser regression checks for JavaScript30 coursework",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

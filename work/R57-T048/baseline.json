@@ -1,0 +1,15 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "input": "Inspect 28 - Video Speed Controller/index-START.html for user text controls.",
+  "expectedBeforeChange": "This page does not have a text input; use an isolated companion fixture.",
+  "actualBeforeChange": {
+    "textInputCount": 0,
+    "speedDisplay": "1×",
+    "pageErrors": []
+  }
+}

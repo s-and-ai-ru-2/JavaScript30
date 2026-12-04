@@ -1,0 +1,24 @@
+{
+  "task": "R57-T048",
+  "baseline": "The assigned Video Speed Controller START page has no text input, so the isolated companion fixture avoids changing unrelated video markup.",
+  "input": "<img src=x onerror=\"window.fixtureHandlerRan=true\"> See https://github.com/s-and-ai-ru-2/JavaScript30/issues/x",
+  "expected": {
+    "renderedText": "The exact input string appears as text.",
+    "injectedImageCount": 0,
+    "handlerRan": false,
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "actual": {
+    "inputValue": "<img src=x onerror=\"window.fixtureHandlerRan=true\"> See https://github.com/s-and-ai-ru-2/JavaScript30/issues/x",
+    "outputText": "<img src=x onerror=\"window.fixtureHandlerRan=true\"> See https://github.com/s-and-ai-ru-2/JavaScript30/issues/x",
+    "injectedImageCount": 0,
+    "handlerRan": false,
+    "outputVisible": true
+  },
+  "outcome": "passed"
+}

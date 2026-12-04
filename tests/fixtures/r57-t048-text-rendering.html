@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe text rendering companion</title>
+  <style>
+    body {
+      max-width: 42rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font: 1rem/1.5 sans-serif;
+    }
+
+    label,
+    input,
+    output {
+      display: block;
+      width: 100%;
+    }
+
+    input,
+    output {
+      box-sizing: border-box;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    output {
+      min-height: 3rem;
+      border: 1px solid #777;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Render fixture text safely</h1>
+    <label for="fixture-text">Text to display</label>
+    <input id="fixture-text" type="text" autocomplete="off">
+    <output id="fixture-output" aria-live="polite"></output>
+  </main>
+  <script>
+    const fixtureInput = document.querySelector('#fixture-text');
+    const fixtureOutput = document.querySelector('#fixture-output');
+
+    fixtureInput.addEventListener('input', () => {
+      fixtureOutput.textContent = fixtureInput.value;
+    });
+  </script>
+</body>
+</html>
