@@ -1,0 +1,18 @@
+{
+  "source": "origin/master before assignment changes",
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "input": {
+    "control": "#spacing",
+    "value": "40"
+  },
+  "expectedBeforeChange": "The START script has no input handler or root CSS variables.",
+  "actualBeforeChange": {
+    "spacingVariable": "",
+    "imagePadding": "0px",
+    "pageErrors": []
+  }
+}

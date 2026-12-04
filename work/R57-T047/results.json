@@ -1,0 +1,29 @@
+{
+  "task": "R57-T047",
+  "baseline": "The base START page displayed the three controls but had no CSS variables or input/change handlers.",
+  "inputs": {
+    "spacing": "40",
+    "blur": "4",
+    "base": "#336699"
+  },
+  "expected": {
+    "spacing": "--spacing is 40px and the image padding is 40px",
+    "blur": "--blur is 4px and the image filter is blur(4px)",
+    "base": "--base is #336699 and the highlighted JS text uses rgb(51, 102, 153)",
+    "pageErrors": []
+  },
+  "toolVersions": {
+    "node": "v26.13.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "actual": {
+    "spacing": "40px",
+    "imagePadding": "40px",
+    "blur": "4px",
+    "imageFilter": "blur(4px)",
+    "base": "#336699",
+    "highlightedTextColor": "rgb(51, 102, 153)"
+  },
+  "outcome": "passed"
+}
